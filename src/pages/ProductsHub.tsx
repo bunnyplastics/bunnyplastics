@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { ComponentProps } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { ProductPhoto } from '../components/ProductPhoto';
 import { SearchBar } from '../components/SearchBar';
 import { COLOR_MAP } from '../constants/colors';
 import { CONTACT } from '../constants/site';
@@ -13,6 +14,8 @@ const CATEGORY_ICONS: Record<string, string> = {
   'dish-cabinets': 'https://img.icons8.com/ios/50/meal.webp',
   'drawers': 'https://img.icons8.com/ios/50/bureau.webp',
   'tables': 'https://img.icons8.com/ios/50/table.webp',
+  'basins': 'https://img.icons8.com/ios/50/sink.webp',
+  'others': 'https://img.icons8.com/ios/50/more.webp',
 };
 
 export default function ProductsHub() {
@@ -230,7 +233,7 @@ export default function ProductsHub() {
             return (
               <Link key={product.id} to={`/products/${product.id}`} className="group flex flex-col items-center cursor-pointer">
                 <div className="w-full h-52 md:h-60 mb-6 flex items-center justify-center p-3 bg-[#F8F9FA]/80 rounded-2xl border border-slate-100/50">
-                  <img 
+                  <ProductPhoto 
                     loading="lazy"
                     src={displayImage} 
                     alt={photoAlt(product, displayImage)} 

@@ -13,7 +13,7 @@ describe('searchProducts', () => {
   });
 
   it('finds by name, category and Filipino words', () => {
-    expect(ids('mega bunny')).toEqual(['drawers-mega-bunny-3l']);
+    expect(ids('mega bunny')).toHaveLength(3);
     expect(ids('chair').every((id) => id.startsWith('chairs-'))).toBe(true);
     expect(ids('Upuan')).toHaveLength(CATALOG.filter((p) => p.category === 'chairs').length);
   });
@@ -23,9 +23,9 @@ describe('searchProducts', () => {
     expect(ids('zzzz')).toEqual([]);
   });
 
-  it('never shows hidden products', () => {
-    expect(ids('dynasty')).toEqual([]);
-    expect(getProduct('drawers-prime-star-8002')).toBeUndefined();
+  it('finds products that have no photo yet', () => {
+    expect(ids('dynasty')).toEqual(['drawers-dynasty-dual-rattan-cabinet-8823']);
+    expect(getProduct('drawers-prime-star-8002')?.mainImage).toBe('');
   });
 });
 
@@ -58,7 +58,10 @@ describe('product data', () => {
     expect(missing).toEqual([]);
   });
 
-  it('only publishes products that have a main photo from their own gallery', () => {
-    for (const p of CATALOG) expect(p.images.map((img) => img.src), p.id).toContain(p.mainImage);
+  it('uses a main photo from the product gallery whenever there is one', () => {
+    for (const p of CATALOG) {
+      if (p.images.length > 0) expect(p.images.map((img) => img.src), p.id).toContain(p.mainImage);
+      else expect(p.mainImage, p.id).toBe('');
+    }
   });
 });

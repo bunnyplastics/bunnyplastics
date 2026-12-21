@@ -1,12 +1,13 @@
 import { ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { categoryName, photoAlt, type Product } from '../lib/catalog';
+import { ProductPhoto } from './ProductPhoto';
 
 export function ProductCard({ product, image = product.mainImage }: { product: Product; image?: string }) {
   return (
     <Link to={`/products/${product.id}`} className="group w-[82vw] sm:w-auto sm:min-w-72 lg:min-w-0 shrink-0 snap-center snap-always bg-white rounded-[2.5rem] p-4 flex flex-col items-center overflow-hidden relative shadow-sm aspect-4/5 transition-all duration-300 border-2 border-transparent hover:border-primary">
       <div className="w-full min-h-0 bg-[#F5F5F5] rounded-3xl grow flex items-center justify-center mb-4 overflow-hidden relative transition-all duration-300">
-        <img
+        <ProductPhoto
           loading="lazy"
           src={image}
           alt={photoAlt(product, image)}

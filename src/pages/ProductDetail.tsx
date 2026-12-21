@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, ClipboardPlus } from 'lucide-react';
 import { ProductCard } from '../components/ProductCard';
+import { ProductPhoto } from '../components/ProductPhoto';
 import { Button } from '../components/ui/Button';
 import { COLOR_MAP } from '../constants/colors';
 import { CONTACT } from '../constants/site';
@@ -36,7 +37,7 @@ function ProductView({ product }: { product: Product }) {
   const code = size?.code ?? product.code;
   const matchingPhoto = selectedColor ? findPhoto(product, selectedColor, selectedSize) : product.mainImage;
   const activeImage = pickedImage ?? matchingPhoto ?? product.mainImage;
-  const colorHasNoPhoto = !pickedImage && !matchingPhoto;
+  const colorHasNoPhoto = activeImage !== '' && !pickedImage && !matchingPhoto;
 
   usePageMeta({
     title: `${product.name}${product.code ? ` ${product.code}` : ''}: Wholesale Philippines`,
@@ -86,12 +87,12 @@ function ProductView({ product }: { product: Product }) {
             BACK TO PRODUCTS
           </Link>
           <div 
-            className={`relative aspect-square bg-white rounded-3xl shadow-sm border border-slate-100 p-8 md:p-12 lg:p-16 flex items-center justify-center overflow-hidden group ${isZooming ? 'cursor-zoom-out' : 'cursor-zoom-in'}`}
-            onClick={() => setIsZooming(!isZooming)}
+            className={`relative aspect-square bg-white rounded-3xl shadow-sm border border-slate-100 p-8 md:p-12 lg:p-16 flex items-center justify-center overflow-hidden group ${!activeImage ? '' : isZooming ? 'cursor-zoom-out' : 'cursor-zoom-in'}`}
+            onClick={() => setIsZooming(!isZooming && activeImage !== '')}
             onMouseLeave={() => setIsZooming(false)}
             onMouseMove={handleMouseMove}
           >
-            <img 
+            <ProductPhoto 
               src={activeImage} 
               alt={photoAlt(product, activeImage)}
               className="w-full h-full object-contain mix-blend-multiply"

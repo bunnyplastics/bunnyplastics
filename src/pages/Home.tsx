@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { ChevronRight, Quote, ArrowLeft, ArrowRight, ClipboardList, Store } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ProductCard } from '../components/ProductCard';
+import { ProductPhoto } from '../components/ProductPhoto';
 import { RequestQuoteButton } from '../components/RequestQuoteButton';
 import { SearchBar } from '../components/SearchBar';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -209,16 +210,16 @@ export default function Home() {
                 const idx = Math.min(CATEGORIES.length - 1, Math.max(0, Math.round(container.scrollLeft / (container.clientWidth * 0.45))));
                 setCatScrollIdx(idx);
               }}
-              className="flex overflow-x-auto snap-x snap-mandatory scrollbar-none gap-3 sm:gap-4 md:gap-8 w-full md:grid md:grid-cols-3 lg:grid-cols-5 pb-4 px-1 -mx-1"
+              className="flex overflow-x-auto snap-x snap-mandatory scrollbar-none gap-3 sm:gap-4 md:gap-8 w-full md:flex-wrap md:justify-center pb-4 px-1 -mx-1"
             >
               {CATEGORIES.map((cat, idx) => (
                 <Link 
                   to={`/products?category=${cat.id}`} 
                   key={idx} 
-                  className="w-[43vw] sm:w-[45vw] md:w-auto shrink-0 snap-start snap-always bg-transparent p-2 sm:p-4 md:p-0 border-none shadow-none flex flex-col items-center group cursor-pointer"
+                  className="w-[43vw] sm:w-[45vw] md:w-[calc((100%-4rem)/3)] lg:w-[calc((100%-6rem)/4)] shrink-0 snap-start snap-always bg-transparent p-2 sm:p-4 md:p-0 border-none shadow-none flex flex-col items-center group cursor-pointer"
                 >
                   <div className="w-full h-32 sm:h-36 md:h-48 flex items-center justify-center p-1 sm:p-2 md:p-3 mb-2 md:mb-4 transition-transform duration-500 group-hover:-translate-y-2">
-                    <img loading="lazy" src={cat.src} alt={cat.name} className="max-w-full max-h-full w-auto h-auto object-contain mix-blend-multiply drop-shadow-sm" />
+                    <ProductPhoto loading="lazy" src={cat.src} alt={cat.name} className="max-w-full max-h-full w-auto h-auto object-contain mix-blend-multiply drop-shadow-sm" />
                   </div>
                   <h4 className="text-base sm:text-lg md:text-2xl font-logo tracking-wider text-center text-[#1A1A1A] group-hover:text-primary transition-colors">{cat.name}</h4>
                 </Link>

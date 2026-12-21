@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { useQuote } from '../context/QuoteContext';
 import { Button } from './ui/Button';
 import { generateMailtoUrl, generateGmailWebUrl, RECIPIENT_EMAIL } from '../utils/quoteEmail';
+import { ProductPhoto } from './ProductPhoto';
 
 export function QuoteDrawer() {
   const { items, isQuoteOpen, setIsQuoteOpen, removeFromQuote, updateQuantity, quoteCount } = useQuote();
@@ -82,7 +83,7 @@ export function QuoteDrawer() {
             items.map((item) => (
               <div key={item.id} className="flex gap-4 p-4 border border-slate-100 rounded-2xl bg-slate-50/50">
                 <div className="w-20 h-20 bg-white rounded-xl flex items-center justify-center p-2 border border-slate-100 shrink-0">
-                  <img src={item.image} alt={item.name} className="w-full h-full object-contain mix-blend-multiply" />
+                  <ProductPhoto compact src={item.image} alt={item.name} className="w-full h-full object-contain mix-blend-multiply" />
                 </div>
                 
                 <div className="flex-1 flex flex-col">

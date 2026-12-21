@@ -28,6 +28,7 @@ export interface Product {
   features: string[];
   colors: string[];
   sizes: ProductSize[];
+  /** Empty until the photo arrives; pages then show a placeholder. */
   mainImage: string;
   images: ProductImage[];
 }
@@ -1061,7 +1062,7 @@ export const PRODUCTS: Product[] = [
     name: 'Mega Bunny 2L',
     category: 'drawers',
     code: '2028-2L',
-    published: false,
+    published: true,
     intro: 'The two-layer Mega Bunny brings the family\'s woven-texture look to clothes and household storage.',
     features: [
       'Woven-texture finish that suits any room',
@@ -1078,7 +1079,7 @@ export const PRODUCTS: Product[] = [
     name: 'Mega Bunny 1L',
     category: 'drawers',
     code: '2028-1L',
-    published: false,
+    published: true,
     intro: 'The one-layer Mega Bunny brings the family\'s woven-texture look to clothes and household storage.',
     features: [
       'Woven-texture finish that suits any room',
@@ -1095,7 +1096,7 @@ export const PRODUCTS: Product[] = [
     name: 'Prime Star',
     category: 'drawers',
     code: '8002',
-    published: false,
+    published: true,
     intro: 'Prime Star cabinet for organized storage at home or in your business.',
     features: [
       'Four colors to choose from',
@@ -1112,7 +1113,7 @@ export const PRODUCTS: Product[] = [
     name: 'Dynasty Dual Rattan Cabinet',
     category: 'drawers',
     code: '8823',
-    published: false,
+    published: true,
     intro: 'A tall, slim cabinet with a rattan-style finish for bedrooms, living areas and offices.',
     features: [
       'Rattan-style finish',
@@ -1129,7 +1130,7 @@ export const PRODUCTS: Product[] = [
     name: 'Drawer With Keys, mirror (6L)',
     category: 'drawers',
     code: '19500-6L',
-    published: false,
+    published: true,
     intro: 'A six-layer drawer cabinet for clothes, linens and everyday items, topped with a mirror for daily dressing.',
     features: [
       '6 layers of storage, with two small drawers side by side at the top',
@@ -1146,7 +1147,7 @@ export const PRODUCTS: Product[] = [
     name: 'Drawer With Keys, mirror (6L)',
     category: 'drawers',
     code: '21500-6L',
-    published: false,
+    published: true,
     intro: 'A six-layer drawer cabinet for clothes, linens and everyday items, topped with a mirror for daily dressing.',
     features: [
       '6 layers of storage, with two small drawers side by side at the top',
@@ -1163,7 +1164,7 @@ export const PRODUCTS: Product[] = [
     name: 'Lasuerte Rattan Table',
     category: 'tables',
     code: '1012',
-    published: false,
+    published: true,
     intro: 'A rattan-style rectangular table that matches our rattan chairs and stools.',
     features: [
       'Rattan-style woven texture',
@@ -1180,7 +1181,7 @@ export const PRODUCTS: Product[] = [
     name: 'Dish Rack 4 Layer',
     category: 'dish-cabinets',
     code: '388-4L',
-    published: false,
+    published: true,
     intro: 'A four-layer rack for drying and organizing plates, glasses and utensils after washing.',
     features: [
       'Four layers for glasses and plates',
@@ -1197,7 +1198,7 @@ export const PRODUCTS: Product[] = [
     name: 'Dish Rack with Tray',
     category: 'dish-cabinets',
     code: '588',
-    published: false,
+    published: true,
     intro: 'A dish rack with a tray that catches water while plates and glasses dry.',
     features: [
       'Comes with a tray',
@@ -1213,7 +1214,7 @@ export const PRODUCTS: Product[] = [
     id: 'basins-small-basin',
     name: 'Basin',
     category: 'basins',
-    published: false,
+    published: true,
     intro: 'A small basin for everyday washing and kitchen tasks.',
     features: [
       'Compact size',
@@ -1230,7 +1231,7 @@ export const PRODUCTS: Product[] = [
     name: 'Basin',
     category: 'basins',
     code: '188(A)',
-    published: false,
+    published: true,
     intro: 'A wide round basin for laundry and everyday washing.',
     features: [
       'Wide round shape',
@@ -1247,7 +1248,7 @@ export const PRODUCTS: Product[] = [
     name: 'Black Basin',
     category: 'basins',
     code: '188(B)',
-    published: false,
+    published: true,
     intro: 'A wide round black basin for laundry and everyday washing.',
     features: [
       'Wide round shape',
@@ -1263,7 +1264,7 @@ export const PRODUCTS: Product[] = [
     id: 'others-food-cover',
     name: 'Food Cover',
     category: 'others',
-    published: false,
+    published: true,
     intro: 'A food cover that keeps prepared meals covered on the table.',
     features: [
       'Covers several dishes at once',
@@ -1280,7 +1281,7 @@ export const PRODUCTS: Product[] = [
     name: 'Water Container',
     category: 'others',
     code: '80L-WC',
-    published: false,
+    published: true,
     intro: 'A large container for storing water at home or in your business.',
     features: [
       '80L capacity',

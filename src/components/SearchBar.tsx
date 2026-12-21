@@ -4,6 +4,7 @@ import { Search } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { CONTACT } from '../constants/site';
 import { searchProducts } from '../lib/catalog';
+import { ProductPhoto } from './ProductPhoto';
 
 const MAX_SUGGESTIONS = 5;
 
@@ -98,7 +99,7 @@ export function SearchBar({ initialQuery = '' }: { initialQuery?: string }) {
                     className={`flex items-center gap-4 px-4 py-2 cursor-pointer transition-colors ${idx === activeIdx ? 'bg-slate-100' : ''}`}
                   >
                     <span className="w-14 h-14 shrink-0 bg-[#F5F5F5] rounded-xl p-1.5 flex items-center justify-center">
-                      <img src={product.mainImage} alt="" className="max-w-full max-h-full object-contain" />
+                      <ProductPhoto compact src={product.mainImage} alt="" className="max-w-full max-h-full object-contain" />
                     </span>
                     <span className="flex flex-col min-w-0">
                       <span className="font-bold text-sm md:text-base leading-snug">{product.name}</span>
